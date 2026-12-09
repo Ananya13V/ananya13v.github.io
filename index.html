@@ -122,6 +122,55 @@ html{scroll-behavior:smooth}
   .hnav a{font-size:.66rem;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hnav a,.hnav a::after{transition:none}}
+/* resume: an envelope that opens onto the resume page */
+.resume{width:min(1040px,calc(100vw - 2*var(--gut)));margin:0 auto;padding-block:24px 56px;display:flex;flex-direction:column;gap:26px}
+.envbtn{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:min(430px,100%);padding:24px 0 0;border:0;background:none;color:var(--fg);font:inherit;cursor:pointer;text-align:left;transition:padding-top .55s ease}
+.env.open .envbtn{padding-top:212px}
+.envbtn:focus-visible{outline:2px solid var(--olive);outline-offset:6px;border-radius:12px}
+.env3d{position:relative;display:block;width:100%;aspect-ratio:7/5;perspective:1000px}
+.env3d>*{position:absolute;display:block}
+.eback{inset:0;border-radius:10px;background:color-mix(in srgb,var(--paper) 88%,var(--olive));border:1px solid var(--line)}
+.eletter{left:7%;right:7%;top:14%;bottom:10%;z-index:1;border-radius:5px;background:var(--paper);border:1px solid var(--line);padding:12px 16px;transition:transform .65s cubic-bezier(.3,.8,.3,1);overflow:hidden}
+.eletter b{display:block;font:italic 500 1.15rem/1.1 var(--f-head);color:var(--head)}
+.eletter i{display:block;height:5px;margin-top:9px;border-radius:3px;background:color-mix(in srgb,var(--olive) 35%,transparent)}
+.eletter i:nth-of-type(2){width:72%}.eletter i:nth-of-type(3){width:86%}.eletter i:nth-of-type(4){width:54%}
+.efront{inset:0;z-index:2;border-radius:10px;background:color-mix(in srgb,var(--paper) 94%,var(--olive));clip-path:polygon(0 38%,50% 68%,100% 38%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px var(--line)}
+.eflap{left:0;right:0;top:0;height:68%;z-index:3;transform-origin:top center;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--paper) 90%,var(--olive));clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .55s ease,z-index 0s .25s}
+.eseal{left:50%;top:56%;z-index:4;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:#f3f2e7;font:italic 500 1.4rem/1 var(--f-head);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:opacity .25s}
+.eseal span{transform:translateY(-1px)}
+.envhint{font:500 .72rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--action);border-bottom:1.5px solid var(--sunc);padding-bottom:2px}
+.env.open .eflap{transform:rotateX(180deg);z-index:0}
+.env.open .eletter{transform:translateY(-34%)}
+.env.open .eseal{opacity:0}
+.rsheetwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease .25s}
+.rsheetwrap>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .85s}
+.rsheetwrap.open{grid-template-rows:1fr}
+.rsheetwrap.open>div{visibility:visible;transition-delay:0s}
+.rs{max-width:820px;margin:6px 0 4px;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 10px 26px rgba(30,34,16,.14);display:flex;flex-direction:column;gap:20px}
+.rs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px}
+.rs-top h3{margin:0;font:italic 500 clamp(1.8rem,5vw,2.6rem)/1.05 var(--f-head);color:var(--head)}
+.rs-top p{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
+.rs-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.rs-links a,.rs-dl{font:500 .82rem var(--f-body);color:var(--action);text-decoration:none;border-bottom:1.5px solid var(--sunc);padding-bottom:1px;white-space:nowrap}
+.rs-links a:hover,.rs-dl:hover{border-bottom-color:var(--action)}
+.rs a:focus-visible,.rs button:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:3px}
+.rs-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:10px 0;border-block:1px solid var(--line)}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg2 button{border:0;background:none;padding:5px 16px;border-radius:999px;font:500 .78rem var(--f-body);letter-spacing:.06em;color:var(--muted);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--olive);color:#f3f2e7}
+.rs-cols{display:flex;flex-direction:column;gap:18px}
+.rs h4{margin:0 0 6px;font:500 .66rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rs p,.rs li{font-size:.9rem;line-height:1.6}
+.rs-sk{margin:0;padding:0;list-style:none;display:grid;gap:4px}.rs-sk b{font-weight:700}
+.ri{margin-top:10px}.ri:first-of-type{margin-top:0}
+.rt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.rt b{font:italic 500 1.12rem var(--f-head);color:var(--head)}.rt span{font-weight:500;font-size:.9rem}.rt em{font-style:normal;font-size:.78rem;letter-spacing:.06em;color:var(--muted);margin-left:auto}
+.rtech{font-size:.78rem;color:var(--muted);margin-top:1px}
+.rb{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;color:var(--muted)}.rb li::marker{color:var(--olive)}
+.rs[data-level="glance"] .rb{display:none}
+.rs-ce{margin:0;padding-left:18px;display:grid;gap:3px}.rs-ce li::marker{color:var(--olive)}
+@media (max-width:560px){.rt em{margin-left:0}.env.open .envbtn{padding-top:178px}}
+@media (prefers-reduced-motion:reduce){.envbtn,.eletter,.eflap,.eseal,.rsheetwrap,.rsheetwrap>div{transition:none}}
 /* skills: questions about Ananya roll left to right; press one to hear the answer */
 .qa{width:min(1040px,calc(100vw - 2*var(--gut)));margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:26px}
 .qa .hint{margin:0;font-size:.85rem;color:var(--muted)}
@@ -287,7 +336,7 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
       </svg>
       <canvas class="ball" id="ball" aria-hidden="true"></canvas>
     </button>
-    <nav class="hnav" aria-label="Jump to a section"><ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
+    <nav class="hnav" aria-label="Jump to a section"><ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
     <div class="center" id="center">
       <p class="eyebrow">Ananya Verma</p>
@@ -412,6 +461,38 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
       <article class="tk"><span class="tape" aria-hidden="true"></span><div class="ticket"><div class="tmain"><span class="tissuer">Google Cloud Skills Boost</span><h3 class="ttitle">Develop GenAI Apps with Gemini and Streamlit</h3></div><div class="tstub"><small>Issued</small><b>May</b><span>2025</span></div></div></article>
       <article class="tk"><span class="tape" aria-hidden="true"></span><div class="ticket"><div class="tmain"><span class="tissuer">Google</span><h3 class="ttitle">Build Real-World AI Applications with Gemini and Imagen</h3></div><div class="tstub"><small>Issued</small><b>Apr</b><span>2025</span></div></div></article>
     </div>
+  </section>
+
+  <section class="resume" id="resume" aria-label="Resume">
+    <div class="pr-head"><p class="eyebrow">Resume</p><h2>A letter for you</h2></div>
+    <div class="env" id="env">
+      <button class="envbtn" id="envbtn" type="button" aria-expanded="false" aria-controls="rsheet">
+        <span class="env3d" aria-hidden="true"><span class="eback"></span><span class="eletter"><b>Ananya Verma</b><i></i><i></i><i></i><i></i></span><span class="efront"></span><span class="eflap"></span><span class="eseal"><span>A</span></span></span>
+        <span class="envhint" id="envhint">Press to open</span>
+      </button>
+    </div>
+    <div class="rsheetwrap" id="rsheet"><div inert>
+      <article class="rs" id="rs" data-level="full" aria-label="Ananya Verma, resume">
+        <div class="rs-top"><div><h3>Ananya Verma</h3><p>Applied AI / LLM Engineer</p>
+          <div class="rs-links"><a href="mailto:ananyaverma13@gmail.com">ananyaverma13@gmail.com</a><a href="https://www.linkedin.com/in/13av" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Ananya13V" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/ananyaverma13/" target="_blank" rel="noopener">LeetCode</a></div></div>
+        </div>
+        <div class="rs-tools"><div class="seg2" role="group" aria-label="How much of the resume to show"><button type="button" aria-pressed="false" data-level="glance">Glance</button><button type="button" aria-pressed="true" data-level="full">Full page</button></div><a class="rs-dl" href="Ananya_Verma_Resume.pdf" download>Download PDF</a></div>
+        <div class="rs-cols">
+          <div><h4>Summary</h4><p>Full-stack engineer transitioning into Applied AI, with hands-on experience building RAG, OCR and multimodal AI systems end-to-end.</p></div>
+          <div><h4>Technical skills</h4><ul class="rs-sk"><li><b>LLM &amp; Applied AI:</b> LangChain, LlamaIndex, Azure OpenAI, Ollama (local inference), RAG architecture, RAGAS (evaluation), prompt engineering, agentic workflows</li><li><b>Vector Search &amp; Data:</b> Azure AI Search, Supabase + pgvector, embeddings, semantic search</li><li><b>ML / Vision:</b> PyTorch, TensorFlow, Hugging Face, OpenCV, scikit-learn, NLP</li><li><b>Engineering:</b> Python, Java, JavaScript, SQL, FastAPI, Flask, React, Node.js, Docker, Git</li><li><b>Cloud &amp; Databases:</b> Azure, AWS, PostgreSQL, MongoDB, Firebase</li></ul></div>
+          <div><h4>Projects</h4>
+            <div class="ri"><div class="rt"><b>Multi-Source Technical Docs RAG Assistant</b><em>Sept 2026</em></div><div class="rtech">LangChain, LlamaIndex, Azure AI Search / Qdrant, Azure OpenAI, RAGAS</div><ul class="rb"><li>Built a retrieval-augmented generation assistant for 20 technical documentation sources, using Qdrant for vector storage and Azure OpenAI for generation.</li><li>Designed a chunking and retrieval strategy achieving 88% retrieval precision score on RAGAS evaluation.</li><li>Implemented hybrid search to reduce hallucinated citations, served via FastAPI.</li><li>Supports multimodal documents (XLSX, DOCX, MP3, MP4) for querying.</li></ul></div>
+            <div class="ri"><div class="rt"><b>Wardrobe AI: Conversational Vision + RAG Assistant</b><em>Ongoing</em></div><div class="rtech">Ollama, Moondream / LLaVA, Supabase + pgvector, Python</div><ul class="rb"><li>Built an end-to-end wardrobe cataloging and recommendation system using locally hosted vision models (LLaVA via Ollama) to extract structured attributes from clothing images.</li><li>Designed a conversational RAG layer over Supabase + pgvector, enabling natural-language wardrobe queries (e.g., outfit suggestions by occasion, color-matching).</li><li>Built entirely on local infrastructure (Ollama), for organisation and low maintenance cost.</li><li>AI Assistant is powered to suggest dressing combinations, with accessories etc. using magazines/lookbooks as inspiration (under development).</li></ul></div></div>
+          <div><h4>Work experience</h4>
+            <div class="ri"><div class="rt"><b>Analyst II</b><span>Deloitte USI</span><em>Sept 2025 – Present</em></div><ul class="rb"><li>Engineered core ERP system components for a US client, integrating Oracle Redwood with the Visual Builder Studio (VBCS) framework using full-stack development practices; built backend proficiency in Java and Oracle Field Services, pursuing OCI 2025 certification.</li><li>Rotated onto a Varicent (incentive compensation management) implementation as Developer, independently authoring and maintaining the solution design document end-to-end across the development lifecycle.</li><li>Transitioned to QA on the same engagement; executed 3 sprints of Data Integration (Python-based validation pipelines) and Configuration testing, raising ~10 defects, the highest on the team, earning lead recognition for depth gained across both development and QA.</li></ul></div>
+            <div class="ri"><div class="rt"><b>AI Intern</b><span>Diro, Open Banking Platform</span><em>June – July 2024</em></div><ul class="rb"><li>Designed a data pipeline for confidential document verification, cutting processing time from 20 minutes to under 5 minutes per task while maintaining high output precision.</li><li>Independently designed and built a video redaction pipeline (OCR + classifier) to auto-detect and mask sensitive fields in confidential bank documents; redacted 7–9 of 10 sensitive fields per document in early production trials.</li><li>Engineered a prompt-guided document translation pipeline using M2M100 (Hugging Face), authoring prompts to control tone and formatting consistency across 10 target languages; independently built, documented, and shipped to production.</li></ul></div></div>
+          <div><h4>Earlier projects</h4><div class="ri"><div class="rt"><b>Dual Agent Web Scraping Q&amp;A Model</b><em>Apr 2025</em></div><div class="rtech">LangChain-based RAG system for web search Q&amp;A with source-linked responses.</div></div>
+            <div class="ri"><div class="rt"><b>Umeed: Accessibility Platform</b><em>Apr 2025</em></div><div class="rtech">LSTM sign-language recognition (84% acc.) and TF-IDF resume recommender (93% acc.).</div></div></div>
+          <div><h4>Education</h4><div class="ri"><div class="rt"><b>B.E. in Computer Engineering</b><span>Thadomal Shahani Engineering College</span><em>Dec 2021 – June 2025</em></div><div class="rtech">Mumbai, Maharashtra · 9.22 CGPA</div></div></div>
+          <div><h4>Certifications</h4><ul class="rs-ce"><li>Claude Certified Developer, Foundations (CCDV-F), Anthropic, Sept 2026</li><li>Claude Certified Associate, Foundations (CCAO-F), Anthropic, Sept 2026</li><li>Career Essentials in Generative AI, Microsoft &amp; LinkedIn, Feb 2026</li><li>Develop GenAI Apps with Gemini and Streamlit, Google Cloud Skills Boost, May 2025</li><li>Build Real-World AI Applications with Gemini and Imagen, Google, Apr 2025</li></ul></div>
+        </div>
+      </article>
+    </div></div>
   </section>
 
   <section class="contact" id="contact" aria-label="Contact">
@@ -659,6 +740,23 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
     document.addEventListener('click',function(){tk.classList.remove('open');mainBtn.setAttribute('aria-expanded','false')});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){tk.classList.remove('open');mainBtn.setAttribute('aria-expanded','false')}});
     (function loop(){tick();setTimeout(loop,1000-(Date.now()%1000)+5)})();
+  })();
+
+  // Resume: the envelope opens, then the page unfolds; Glance shows the headlines, Full page shows everything.
+  (function(){
+    var btn=$('envbtn'),env=$('env'),wrap=$('rsheet'),inner=wrap.firstElementChild,hint=$('envhint'),sheet=$('rs');
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')!=='true';
+      btn.setAttribute('aria-expanded',open);env.classList.toggle('open',open);wrap.classList.toggle('open',open);
+      hint.textContent=open?'Press to close':'Press to open';
+      if(open)inner.removeAttribute('inert');else inner.setAttribute('inert','');
+    });
+    [].forEach.call(document.querySelectorAll('.seg2 button'),function(b){
+      b.addEventListener('click',function(){
+        sheet.setAttribute('data-level',b.getAttribute('data-level'));
+        [].forEach.call(document.querySelectorAll('.seg2 button'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
+      });
+    });
   })();
 
   // Contact: copy the email address; falls back to selecting it when the browser refuses clipboard access.
