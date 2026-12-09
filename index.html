@@ -240,6 +240,7 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:2px 0;border:0;border-radius:0;border-bottom:1.5px solid var(--sunc);background:none;font:500 .82rem var(--f-body);letter-spacing:.04em;color:var(--action);cursor:pointer;transition:border-color .2s}
 .more:hover{border-bottom-color:var(--action)}
 .info .more{align-self:flex-start;margin-top:0}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 22px}
 .info .xmore p{margin-top:10px}
 .more:focus-visible{outline:2px solid var(--olive);outline-offset:4px;border-radius:3px}
 .more svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
@@ -301,7 +302,21 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
       <button class="arrow prev" id="prev" type="button" aria-label="Previous project" data-off><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
       <div class="viewport" id="vp">
         <div class="track" id="track">
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a phone showing a chat with the red flags boxed and a paused payment, next to a shield"><defs><linearGradient id="p0s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b8"/><stop offset="1" stop-color="#ebcf86"/></linearGradient></defs><rect width="400" height="300" fill="url(#p0s)"/>
+                <rect x="150" y="24" width="150" height="256" rx="26" fill="#4e5b1c"/><rect x="160" y="38" width="130" height="228" rx="16" fill="#f3f2e7"/>
+                <rect x="170" y="54" width="92" height="38" rx="11" fill="#e9ecd4"/><path d="M180 66h58M180 78h40" stroke="#6b7a2a" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+                <rect x="190" y="102" width="92" height="38" rx="11" fill="#dfe3b0"/><path d="M200 114h60M200 126h36" stroke="#6b7a2a" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+                <rect x="167" y="51" width="98" height="44" rx="8" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="167" cy="51" r="9" fill="#c2410c"/><path d="M164 55v-8l-2 2" fill="none" stroke="#f3f2e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="187" y="99" width="98" height="44" rx="8" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="187" cy="99" r="9" fill="#c2410c"/><path d="M183 99.5h8M183 103.5h8M183 95.5h8" stroke="#f3f2e7" stroke-width="2" stroke-linecap="round"/>
+                <rect x="172" y="164" width="106" height="84" rx="14" fill="#e2a93f"/><rect x="209" y="184" width="10" height="34" rx="3" fill="#4a3306"/><rect x="231" y="184" width="10" height="34" rx="3" fill="#4a3306"/><rect x="190" y="228" width="70" height="7" rx="3.5" fill="#4a3306" opacity=".4"/>
+                <path d="M78 78 122 92v44c0 26-18 44-44 56-26-12-44-30-44-56V92z" fill="#4e5b1c"/><path d="M78 96v66M62 108v42" stroke="#e9ecd4" stroke-width="0" /><rect x="66" y="112" width="9" height="32" rx="3" fill="#f3f2e7"/><rect x="82" y="112" width="9" height="32" rx="3" fill="#f3f2e7"/>
+                <circle cx="342" cy="70" r="16" fill="#f3f2e7" opacity=".7"/><circle cx="342" cy="70" r="6" fill="#e2a93f"/><circle cx="332" cy="238" r="9" fill="#4e5b1c" opacity=".35"/></svg>
+            </div>
+            <div class="info"><span class="pstat">Team project</span><h3>PauseGuard</h3><span class="psub">Scam-stopping copilot for bank customers</span><p>An AI copilot that steps in when a bank customer is about to send money to a scammer, and asks one question: who asked you to make this payment?</p><div class="mr"><button class="more" type="button" aria-expanded="false" aria-controls="pm4"><span>Read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="xmore" id="pm4"><div inert><p>Gemini agents read the chat or screenshot behind the transfer and check it against a shared scam watchlist, and a plain rule set decides whether to let it through, pause it or hold it for a bank analyst. The customer sees the red flags boxed on their own screenshot. On 100 synthetic test cases it stopped all 50 scams, and its only two false alarms were timeouts sent to a human. Built by team Cikoh for the Google Cloud AI Builder Cup 2026.</p></div></div></div><span class="ptech">Gemini · Agent Development Kit · Cloud Run · Firestore</span><div class="plinks"><a class="plink" href="https://github.com/cikohtech/pauseguard" target="_blank" rel="noopener">View on GitHub</a><a class="plink" href="https://pauseguard-sg.web.app" target="_blank" rel="noopener">Live demo</a></div></div>
+          </article>
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" inert>
             <div class="media">
               <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: documents and code flowing into a search lens"><defs><linearGradient id="p1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6edc9"/><stop offset="1" stop-color="#dfe3b0"/></linearGradient></defs><rect width="400" height="300" fill="url(#p1s)"/>
                 <g transform="rotate(-7 90 170)"><rect x="38" y="104" width="92" height="124" rx="9" fill="#f3f2e7" stroke="#6b7a2a" stroke-width="2"/><path d="M54 132h60M54 148h60M54 164h38" stroke="#6b7a2a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>
@@ -313,7 +328,7 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
             </div>
             <div class="info"><span class="pstat">In progress</span><h3>What does the doc say</h3><span class="psub">Multi-Source RAG Assistant</span><p>Ask questions across technical documentation, PDFs and code, and get answers grounded in the sources.</p><div class="mr"><button class="more" type="button" aria-expanded="false" aria-controls="pm1"><span>Read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="xmore" id="pm1"><div inert><p>It is built to take in many kinds of documents and to re-index only what has changed, and it is evaluated with RAGAS.</p></div></div></div><span class="ptech">LangChain · Azure OpenAI · RAGAS</span><a class="plink" href="https://github.com/Ananya13V/multi-source-rag-assistant" target="_blank" rel="noopener">View on GitHub</a></div>
           </article>
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" inert>
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" inert>
             <div class="media">
               <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: an invoice being scanned and checked"><defs><linearGradient id="p2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2314"/><stop offset="1" stop-color="#38421f"/></linearGradient></defs><rect width="400" height="300" fill="url(#p2s)"/>
                 <rect x="118" y="34" width="164" height="232" rx="11" fill="#f3f2e7"/>
@@ -326,7 +341,7 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
             </div>
             <div class="info"><span class="pstat">In progress</span><h3>Detective Bill</h3><span class="psub">Invoice Processing Agent</span><p>An agentic workflow that reads messy invoices, as PDFs or images.</p><div class="mr"><button class="more" type="button" aria-expanded="false" aria-controls="pm2"><span>Read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="xmore" id="pm2"><div inert><p>It extracts the details, validates them and reconciles them against a database. Anything it is unsure about goes to a human approval step.</p></div></div></div><span class="ptech">Python · FastAPI</span><a class="plink" href="https://github.com/Ananya13V/invoice-agent" target="_blank" rel="noopener">View on GitHub</a></div>
           </article>
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" inert>
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" inert>
             <div class="media">
               <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: three garments on a clothes rail"><rect width="400" height="300" fill="#6b7a2a"/>
                 <path d="M26 74h348" stroke="#e9ecd4" stroke-width="4.5" stroke-linecap="round"/>
@@ -345,6 +360,7 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
       <button class="dot" type="button" aria-label="Show project 1" aria-current="true"></button>
       <button class="dot" type="button" aria-label="Show project 2"></button>
       <button class="dot" type="button" aria-label="Show project 3"></button>
+      <button class="dot" type="button" aria-label="Show project 4"></button>
     </div>
   </section>
 
