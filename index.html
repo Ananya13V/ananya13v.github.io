@@ -149,7 +149,7 @@ html{scroll-behavior:smooth}
 .rsheetwrap>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .85s}
 .rsheetwrap.open{grid-template-rows:1fr}
 .rsheetwrap.open>div{visibility:visible;transition-delay:0s}
-.rs{box-sizing:border-box;width:100%;max-width:820px;margin:6px auto 4px;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 10px 26px rgba(30,34,16,.14);display:flex;flex-direction:column;gap:20px}
+.rs{scroll-margin-top:52vh;scroll-margin-top:52svh;box-sizing:border-box;width:100%;max-width:820px;margin:6px auto 4px;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 10px 26px rgba(30,34,16,.14);display:flex;flex-direction:column;gap:20px}
 .rs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px}
 .rs-top h3{margin:0;font:italic 500 clamp(1.8rem,5vw,2.6rem)/1.05 var(--f-head);color:var(--head)}
 .rs-top p{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
@@ -748,12 +748,19 @@ a.aval::after{content:" \2197";font:400 .8rem var(--f-body);color:var(--muted)}
 
   // Resume: the envelope opens, then the page unfolds; Glance shows the headlines, Full page shows everything.
   (function(){
-    var btn=$('envbtn'),env=$('env'),wrap=$('rsheet'),inner=wrap.firstElementChild,hint=$('envhint'),sheet=$('rs');
+    var btn=$('envbtn'),env=$('env'),wrap=$('rsheet'),inner=wrap.firstElementChild,hint=$('envhint'),sheet=$('rs'),peekT=0;
     btn.addEventListener('click',function(){
       var open=btn.getAttribute('aria-expanded')!=='true';
       btn.setAttribute('aria-expanded',open);env.classList.toggle('open',open);wrap.classList.toggle('open',open);
       hint.textContent=open?'Press to close':'Press to open';
       if(open)inner.removeAttribute('inert');else inner.setAttribute('inert','');
+      // after the flap has lifted, move the page so the top of the resume peeks into view (or bring the envelope back when closing)
+      var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+      clearTimeout(peekT);
+      peekT=setTimeout(function(){
+        if(open)sheet.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+        else btn.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'});
+      },open?600:850);
     });
     [].forEach.call(document.querySelectorAll('.seg2 button'),function(b){
       b.addEventListener('click',function(){
